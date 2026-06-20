@@ -432,6 +432,10 @@ def sidebar(active=""):
     d = {f"a_{k}": ("active" if k == active else "") for k in keys}
     return SIDEBAR.format(**d)
 
+# Se crea la base de datos apenas se importa el modulo (necesario para gunicorn,
+# que NO ejecuta el bloque "if __name__ == '__main__':")
+init_db()
+
 # ─── ROUTES ──────────────────────────────────────────────────────────────────
 
 @app.route("/")
@@ -1257,9 +1261,9 @@ def graficas():
     return render_template_string(html)
 
 if __name__ == "__main__":
-    init_db()
     print("\n" + "═"*50)
     print("  🚀  FinAI  —  Plataforma de Educación Financiera (COP)")
     print("  🌐  http://127.0.0.1:5000")
     print("═"*50 + "\n")
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(debug=True, port=5000)
+
